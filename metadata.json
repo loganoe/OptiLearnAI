@@ -1,0 +1,5 @@
+{
+  "name": "OptiLearn AI",
+  "description": "An optimized, adaptive learning application powered by Gemini 2.5 Flash. Generates structured curricula with sequential introduction and interleaved practice phases from prompts or files.",
+  "requestFramePermissions": []
+}
