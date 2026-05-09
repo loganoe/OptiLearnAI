@@ -62,14 +62,13 @@ const gradingSchema: Schema = {
 
 // --- Generators ---
 
-const getClient = () => {
-  const apiKey = process.env.API_KEY;
-  if (!apiKey) throw new Error("API Key is missing.");
+const getClient = (apiKey: string) => {
+  if (!apiKey.trim()) throw new Error("API Key is missing.");
   return new GoogleGenAI({ apiKey });
 };
 
 export const generateLearningCurriculum = async (config: AppConfig): Promise<Curriculum> => {
-  const ai = getClient();
+  const ai = getClient(config.apiKey);
   
   let systemPrompt = `You are an expert tutor creating a "Learning Phase" curriculum.
   Goal: Introduce concepts sequentially.
@@ -119,7 +118,7 @@ export const generateStudyCurriculum = async (
   concepts: Concept[], 
   conceptPerf: Record<string, ConceptPerformance>
 ): Promise<Curriculum> => {
-  const ai = getClient();
+  const ai = getClient(config.apiKey);
 
   // Explicitly list IDs in the prompt to ensure mapping
   const perfSummary = concepts.map(c => {
@@ -183,10 +182,11 @@ export const generateStudyCurriculum = async (
 };
 
 export const gradeWrittenAnswer = async (
+  apiKey: string,
   userAnswer: string, 
   question: Question
 ): Promise<{ correct: boolean; feedback: string }> => {
-  const ai = getClient();
+  const ai = getClient(apiKey);
 
   const prompt = `
   Question: ${question.text}

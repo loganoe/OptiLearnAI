@@ -33,6 +33,7 @@ export interface Curriculum {
 }
 
 export interface AppConfig {
+  apiKey: string;
   topicPrompt: string;
   file: File | null;
   fileData: string | null; // Base64

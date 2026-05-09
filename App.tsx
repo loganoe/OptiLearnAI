@@ -173,6 +173,7 @@ const App: React.FC = () => {
           <LearningSession 
             key={curriculum.phase} // Force remount on phase change
             curriculum={curriculum} 
+            apiKey={config.apiKey}
             initialState={learningState || undefined}
             onProgress={handleProgress}
             onComplete={handlePhaseComplete} 

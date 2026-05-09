@@ -8,6 +8,7 @@ interface SetupFormProps {
 
 const SetupForm: React.FC<SetupFormProps> = ({ onStart }) => {
   const [topicPrompt, setTopicPrompt] = useState('');
+  const [apiKey, setApiKey] = useState('');
   const [difficulty, setDifficulty] = useState<Difficulty>(Difficulty.Intermediate);
   const [isAutoMode, setIsAutoMode] = useState(true);
   const [timeframeMinutes, setTimeframeMinutes] = useState(20);
@@ -46,12 +47,17 @@ const SetupForm: React.FC<SetupFormProps> = ({ onStart }) => {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (!apiKey.trim()) {
+      alert("Please enter your Gemini API key.");
+      return;
+    }
     if (!topicPrompt && !fileName) {
       alert("Please enter a topic or upload a file.");
       return;
     }
 
     onStart({
+      apiKey: apiKey.trim(),
       topicPrompt,
       difficulty,
       isAutoMode,
@@ -81,6 +87,17 @@ const SetupForm: React.FC<SetupFormProps> = ({ onStart }) => {
           
           {/* Input Section */}
           <div className="space-y-4">
+            <label className="block text-sm font-medium text-slate-700">Gemini API Key</label>
+            <input
+              type="password"
+              value={apiKey}
+              onChange={(e) => setApiKey(e.target.value)}
+              placeholder="AIza..."
+              autoComplete="off"
+              className="w-full p-4 bg-white text-slate-900 placeholder:text-slate-400 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition shadow-sm"
+            />
+            <p className="text-xs text-slate-500">Used only in this browser session to call Gemini.</p>
+
             <label className="block text-sm font-medium text-slate-700">Topic or Learning Goal</label>
             <textarea
               value={topicPrompt}

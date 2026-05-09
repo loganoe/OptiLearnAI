@@ -5,12 +5,13 @@ import { CheckCircle2, XCircle, ChevronRight, Eye, Info, BrainCircuit, BookOpen,
 
 interface LearningSessionProps {
   curriculum: Curriculum;
+  apiKey: string;
   initialState?: LearningState;
   onComplete: (finalState: LearningState) => void;
   onProgress: (currentState: LearningState) => void;
 }
 
-const LearningSession: React.FC<LearningSessionProps> = ({ curriculum, initialState, onComplete, onProgress }) => {
+const LearningSession: React.FC<LearningSessionProps> = ({ curriculum, apiKey, initialState, onComplete, onProgress }) => {
   const [currentIndex, setCurrentIndex] = useState(initialState?.currentQuestionIndex || 0);
   const [answers, setAnswers] = useState<Record<string, string | number>>(initialState?.answers || {});
   const [results, setResults] = useState<Record<string, boolean>>(initialState?.results || {});
@@ -84,7 +85,7 @@ const LearningSession: React.FC<LearningSessionProps> = ({ curriculum, initialSt
     recordTime();
     
     try {
-      const grade = await gradeWrittenAnswer(textInput, question);
+      const grade = await gradeWrittenAnswer(apiKey, textInput, question);
       setAnswers(prev => ({ ...prev, [question.id]: textInput }));
       setResults(prev => ({ ...prev, [question.id]: grade.correct }));
       setFeedbackData(grade);
